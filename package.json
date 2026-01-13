@@ -1,0 +1,28 @@
+{
+  "name": "tally",
+  "version": "1.0.0",
+  "description": "ESP32 Control Server with WebSocket communication",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --workspace=@tally/server",
+    "dev:client": "npm run dev --workspace=@tally/client",
+    "build": "npm run build --workspaces",
+    "build:server": "npm run build --workspace=@tally/server",
+    "build:client": "npm run build --workspace=@tally/client",
+    "build:shared": "npm run build --workspace=@tally/shared",
+    "start": "npm run start --workspace=@tally/server",
+    "clean": "npm run clean --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
